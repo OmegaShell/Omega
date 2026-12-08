@@ -36,6 +36,8 @@ const BATCH: usize = 20;
 const SESSIONS: usize = 2_000;
 const PROVIDERS: usize = 40;
 const MODELS_PER_PROVIDER: usize = 50;
+/// Models per provider in `model_picker_cycle`: 5,000 in all, the size of a catalog with several integrations.
+const CYCLE_MODELS_PER_PROVIDER: usize = 125;
 const EVENTS: usize = 20_000;
 
 #[test]
@@ -365,7 +367,7 @@ fn session_list() {
 #[test]
 #[ignore = "performance scenario; run with `bun run perf`"]
 fn model_picker() {
-    let h = mount(Server::new().models(), Route::Home, 120, 40);
+    let h = mount(Server::new().models(MODELS_PER_PROVIDER), Route::Home, 120, 40);
     let tui = h.tui.clone();
     let local = tui.local.clone();
     let loaded = h.app.wait_until(WAIT, || {
@@ -388,6 +390,33 @@ fn model_picker() {
     settle(&h.app);
     probe.finish("model_picker", 2 * query.len() as u64);
     assert!(h.app.text().contains("Search models"), "the picker is not open:\n{}", h.app.text());
+}
+
+/// The model picker opened and closed ten times over a large catalog. Each close should free the picker's rows, most of
+/// them OpenTUI's native memory, so what malloc still holds at the end (`malloc_kept`) should not grow with the count.
+#[test]
+#[ignore = "performance scenario; run with `bun run perf`"]
+fn model_picker_cycle() {
+    let h = mount(Server::new().models(CYCLE_MODELS_PER_PROVIDER), Route::Home, 120, 40);
+    let local = h.tui.local.clone();
+    let loaded = h.app.wait_until(WAIT, || {
+        local.ready() && local.catalog_ready() && local.connected() && local.models(|models| models.len() > 4000)
+    });
+    assert!(loaded, "the catalog never loaded:\n{}", h.app.text());
+    settle(&h.app);
+    let malloc = Malloc::start();
+    let probe = Probe::start();
+    for _ in 0..10 {
+        opencode_tui::dialogs::model::show(&local, None);
+        settle(&h.app);
+        malloc.sample();
+        assert!(h.app.text().contains("Search models"), "the picker is not open:\n{}", h.app.text());
+        h.tui.dialogs.clear();
+        settle(&h.app);
+        malloc.sample();
+    }
+    let malloc = malloc.finish();
+    probe.finish_with("model_picker_cycle", 10, malloc);
 }
 
 #[test]
@@ -460,7 +489,7 @@ fn decode_events() {
 fn decode_responses() {
     use opencode_api::generated::{MessageListInput, MessageListInputOrder, SessionListInput};
     let runtime = tokio::runtime::Builder::new_current_thread().build().unwrap();
-    let server = Arc::new(Server::new().long().sessions(SESSIONS).models());
+    let server = Arc::new(Server::new().long().sessions(SESSIONS).models(MODELS_PER_PROVIDER));
     let client = Client::with_transport("http://opencode.local", server).unwrap();
     let probe = Probe::start();
     let decoded = runtime.block_on(async {
@@ -641,12 +670,12 @@ impl Server {
     }
 
     /// [`PROVIDERS`] providers of [`MODELS_PER_PROVIDER`] models each.
-    fn models(mut self) -> Self {
+    fn models(mut self, per_provider: usize) -> Self {
         let directory = support::DIRECTORY;
         let providers: Vec<Value> = (0..PROVIDERS).map(provider).collect();
         let models: Vec<Value> = (0..PROVIDERS)
             .flat_map(|provider| {
-                (0..MODELS_PER_PROVIDER).map(move |model| {
+                (0..per_provider).map(move |model| {
                     json!({
                         "id": format!("model-{provider}-{model}"), "modelID": format!("model-{provider}-{model}"),
                         "providerID": format!("provider-{provider}"), "name": format!("Model {provider} {model}"),
