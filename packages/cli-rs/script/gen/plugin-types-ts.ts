@@ -374,6 +374,10 @@ const api = `  // The plugin's objects -----------------------------------------
     session(id: string): Session | undefined
     sessions(): Session[]
     family(id: string): Family
+    /**
+     * The loaded messages of session \`id\`, oldest first. A user file the server keeps as a blob
+     * (\`experimental.media_blob\`) holds its \`media:<hash>\` ref in \`data\`; \`experimental.media.get\` reads its bytes.
+     */
     messages(id: string): ${server("Session.Message.Info")}[]
     /** The inbox items of session \`id\` the server has not delivered yet, oldest first; empty while its inbox is not loaded. */
     pending(id: string): ${server("Session.Inbox.Info")}[]

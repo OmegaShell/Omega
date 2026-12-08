@@ -2638,7 +2638,8 @@ pub trait Read {
         Vec::new()
     }
     /// Calls `visit` with the loaded messages of session `id`, oldest first; empty when none are loaded. In process
-    /// the host lends its own list.
+    /// the host lends its own list. A user file the server keeps as a blob (`experimental.media_blob`) holds its
+    /// `media:<hash>` ref in `data`; `experimental_media_get` reads its bytes.
     fn messages(&self, _id: &str, visit: &mut dyn FnMut(&[SessionMessageInfo])) {
         visit(&[]);
     }
