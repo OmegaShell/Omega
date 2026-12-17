@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/omega.svg" alt="Omega logo" width="120" />
+</p>
+
+<p align="center">
   <a href="https://opencode.ai">
     <picture>
       <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
