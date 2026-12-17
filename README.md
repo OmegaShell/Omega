@@ -2,6 +2,14 @@
   <img src="assets/omega.svg" alt="Omega logo" width="120" />
 </p>
 
+<!-- omega-product-overview -->
+# Ω — Omega AI
+
+Local-first AI agent and blockchain MCP. This repository currently contains an OpenCode-derived reference; the independent Omega identity, memory and runtime integration are not yet implemented.
+
+---
+<!-- end omega-product-overview -->
+
 <p align="center">
   <a href="https://opencode.ai">
     <picture>
