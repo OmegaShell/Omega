@@ -5,7 +5,32 @@
 <!-- omega-product-overview -->
 # Ω — Omega AI
 
-Local-first AI agent and blockchain MCP. This repository currently contains an OpenCode-derived reference; the independent Omega identity, memory and runtime integration are not yet implemented.
+### AI Agent & Multi-Blockchain MCP
+
+Omega is the intelligent interaction layer of OmegaShell, designed to serve humans and applications through the Omega Agent and connect external AI agents to public blockchain services through MCP.
+
+## Capabilities & Development Goals
+
+- Blockchain MCP tools
+- Natural-language blockchain queries and analysis
+- Local and remote language model integration
+- Persistent agent identity, memory and context
+- Extensible tools and autonomous workflows
+- Wallet interaction with explicit authorization.
+
+## Ecosystem Integration
+
+Omega is designed to access RPC infrastructure through OmegaPi and interact with other Omega products through standardized interfaces.
+
+## Current Status
+
+Runtime evaluation and product development. Independent Omega identity, memory and full MCP integration are not yet complete.
+
+## Origin & License
+
+The current source baseline is derived from [OpenCode](https://github.com/anomalyco/opencode), with [Hermes Agent](https://github.com/OmegaShell/OmegaHermes) as an additional runtime reference.
+
+[OmegaShell ecosystem](https://github.com/OmegaShell)
 
 ---
 <!-- end omega-product-overview -->
