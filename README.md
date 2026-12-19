@@ -3,9 +3,8 @@
 </p>
 
 <!-- omega-product-overview -->
-# Ω — Omega AI
-
-### AI Agent & Multi-Blockchain MCP
+<h1 align="center">Ω — Omega AI</h1>
+<p align="center"><strong>AI Agent &amp; Multi-Blockchain MCP</strong></p>
 
 Omega is the intelligent interaction layer of OmegaShell, designed to serve humans and applications through the Omega Agent and connect external AI agents to public blockchain services through MCP.
 
@@ -32,8 +31,13 @@ The current source baseline is derived from [OpenCode](https://github.com/anomal
 
 [OmegaShell ecosystem](https://github.com/OmegaShell)
 
----
+
 <!-- end omega-product-overview -->
+
+## Upstream reference
+
+<details>
+<summary>Original OpenCode documentation (expand)</summary>
 
 <p align="center">
   <a href="https://opencode.ai">
@@ -149,3 +153,5 @@ If you are working on a project that's related to OpenCode and is using "opencod
 ---
 
 **Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+
+</details>
