@@ -1,8 +1,1 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
-  <title>Omega</title>
-  <defs><circle id="disc" cx="80" cy="80" r="80"/>
-  </defs>
-  <g transform="translate(-122 -783)"><g transform="translate(122 783)"><use fill="#d90c05" xlink:href="#disc"/><path d="M43 119H67V109A39 39 0 1 1 93 109V119H117" transform="translate(0 3.75)" stroke="white" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round" fill="none"/></g>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><title>Omega AI</title><circle cx="256" cy="256" r="240" fill="#D90C05"/><circle cx="256" cy="256" r="136" stroke="#FFFFFF" stroke-width="14.5" fill="none"/><path d="M120 392H392" stroke="#FFFFFF" stroke-width="14.5"/><rect x="248.75" y="378" width="14.5" height="24" fill="#D90C05"/></svg>
