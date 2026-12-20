@@ -1,0 +1,7 @@
+[submodule "sources/CraftAI"]
+	path = sources/CraftAI
+	url = https://github.com/OmegaShell/Omega-CraftAI.git
+
+[submodule "sources/Gateway"]
+	path = sources/Gateway
+	url = https://github.com/OmegaShell/Omega-Gateway.git

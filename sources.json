@@ -1,0 +1,25 @@
+{
+  "product": "Omega",
+  "sources": [
+    {
+      "name": "CraftAI",
+      "upstream": "https://github.com/storytold/craft-ai-integrations",
+      "fork": "https://github.com/OmegaShell/Omega-CraftAI",
+      "branch": "main",
+      "commit": "145a4f1c9c6bdee4dc08fea5b7f8396ca11940f3",
+      "github_license": "Apache-2.0",
+      "status": "candidate",
+      "path": "sources/CraftAI"
+    },
+    {
+      "name": "Gateway",
+      "upstream": "https://github.com/hayone1/craft-web-gateway",
+      "fork": "https://github.com/OmegaShell/Omega-Gateway",
+      "branch": "main",
+      "commit": "dc39b9e375e3f47388351516ff78123a5159043e",
+      "github_license": "MIT",
+      "status": "candidate",
+      "path": "sources/Gateway"
+    }
+  ]
+}
