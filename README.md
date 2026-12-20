@@ -12,13 +12,13 @@ Omega is the intelligent interaction layer of OmegaShell, designed to serve huma
 
 ## Development at a glance
 
-<img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/maturity-3.svg" width="156" alt="Application — 3/6"/> **Application · 3/6** — Runtime selection and integration
+<img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/maturity-4.svg" width="156" alt="Service — 4/6"/> **Service · 4/6** — AI service with integrated product tools
 
-Hermes and OpenCode run; the existing Omega chat API health endpoint reports ready. Product-level tool execution and the selected unified runtime still need verification.
+Existing Omega chat API is ready and its registered executors returned real Pi balance, Psi history and market radar data on 2026-12-21. The shared chat client is present in Pi, Psi, Phi and Tau. Primary runtime selection and external MCP integration remain open; the end-to-end chat test was not repeated for each tool.
 
 **Source strategy:** [Pinned source collection](https://github.com/OmegaShell/Omega/tree/source-collection/sources). Runtime baseline: [OpenCode](https://github.com/anomalyco/opencode). [OmegaHermes](https://github.com/OmegaShell/OmegaHermes) · [Omega-OpenCode](https://github.com/OmegaShell/Omega-OpenCode) · [Omega-CraftAI](https://github.com/OmegaShell/Omega-CraftAI) · [Omega-Gateway](https://github.com/OmegaShell/Omega-Gateway)
 
-**Next step:** Select and customize one runtime; test identity, metering and MCP service execution.
+**Next step:** Verify host-application integration and external MCP discovery and calls; complete runtime and account integration.
 
 **Commercial launch:** separate product-owner acceptance; not certified by this review.
 
