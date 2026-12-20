@@ -8,27 +8,23 @@
 
 Omega is the intelligent interaction layer of OmegaShell, designed to serve humans and applications through the Omega Agent and connect external AI agents to public blockchain services through MCP.
 
-<!-- omega-readiness-v1 -->
+<!-- omega-maturity-v2 -->
 
 ## Development at a glance
 
-**Runtime evaluation** · ■■■□□ **3/5** · updated 2026-12-21
+<img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/maturity-3.svg" width="156" alt="Application — 3/6"/> **Application · 3/6** — Runtime selection and integration
 
-Hermes and OpenCode run; primary runtime selection and unified service integration remain.
+Hermes and OpenCode run; the existing Omega chat API health endpoint reports ready. Product-level tool execution and the selected unified runtime still need verification.
 
 **Source strategy:** [Pinned source collection](https://github.com/OmegaShell/Omega/tree/source-collection/sources). Runtime baseline: [OpenCode](https://github.com/anomalyco/opencode). [OmegaHermes](https://github.com/OmegaShell/OmegaHermes) · [Omega-OpenCode](https://github.com/OmegaShell/Omega-OpenCode) · [Omega-CraftAI](https://github.com/OmegaShell/Omega-CraftAI) · [Omega-Gateway](https://github.com/OmegaShell/Omega-Gateway)
 
-**Next release gate:** Select and customize one runtime; test identity, metering and MCP service execution.
+**Next step:** Select and customize one runtime; test identity, metering and MCP service execution.
 
-<details><summary>How to read readiness</summary>
+**Commercial launch:** separate product-owner acceptance; not certified by this review.
 
-Readiness gates: 1. scope defined · 2. source baseline recorded · 3. runnable prototype demonstrated · 4. connected R&D acceptance · 5. launch acceptance. The bar counts evidenced sequential gates, not percentage of work or a delivery forecast.
+[Six-stage maturity model](https://github.com/OmegaShell#six-stage-product-maturity) · Updated 2026-12-21
 
-R&D publication on rpcnode.ir is independent of commercial deployment approval.
-
-</details>
-
-<!-- end omega-readiness-v1 -->
+<!-- end omega-maturity-v2 -->
 
 ## Capabilities & Development Goals
 
